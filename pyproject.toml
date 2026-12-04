@@ -90,10 +90,6 @@ ignore = [
   "DJ",     # flake8-django
   "ISC001", # single-line-implicit-string-concatenation
 ]
-per-file-ignores."noxfile.py" = [
-  "ANN",
-  "INP001",
-]
 per-file-ignores."tests/*" = [
   "ANN201", # missing-return-type-public-function
   "S101",   # assert

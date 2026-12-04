@@ -51,6 +51,17 @@
         "null"
       ]
     },
+    "repeatCron": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A five-field cron expression (minute, hour, day of month, month, day of week) read in the window's timezone. The minute and the hour are single numbers, so a window starts at most once a day. Mutually exclusive with repeatInterval. startsAt must be a time the expression matches. Each occurrence must end before the next one starts.",
+      "maxLength": 100,
+      "x-convert": {
+        "trim": true
+      }
+    },
     "repeatEndsAt": {
       "type": [
         "string",

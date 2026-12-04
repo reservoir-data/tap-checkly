@@ -43,7 +43,7 @@ jobs:
     - run: uv run scripts/update_catalog.py
     - id: check_schema_changes
       continue-on-error: true
-      run: git diff --quiet tap_checkly/schemas
+      run: git diff --quiet src/tap_checkly/schemas
     - name: Install LLM with GitHub Copilot
       if: steps.check_schema_changes.outcome == 'failure'
       run: uv tool install --with llm-github-copilot=="${LLM_GITHUB_COPILOT_VERSION}" --with llm=="${LLM_VERSION}" llm
@@ -55,7 +55,7 @@ jobs:
         WORKSPACE_PATH: ${{ github.workspace }}
       run: |
         SYSTEM_PROMPT=$(cat "$WORKSPACE_PATH"/.github/prompts/update_catalog_prompt.txt)
-        GENERATED_CONTENT=$(git --no-pager diff -p --no-color HEAD tap_checkly/schemas | llm prompt -m github_copilot/gpt-4o-mini -s "$SYSTEM_PROMPT")
+        GENERATED_CONTENT=$(git --no-pager diff -p --no-color HEAD src/tap_checkly/schemas | llm prompt -m github_copilot/gpt-4o-mini -s "$SYSTEM_PROMPT")
 
         PR_TITLE=$(echo "$GENERATED_CONTENT" | head -n 1)
         PR_BODY=$(echo "$GENERATED_CONTENT" | tail -n +3)

@@ -9,7 +9,7 @@
             "type": "debugpy",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "program": "tap_checkly",
+            "program": "src/tap_checkly",
             "justMyCode": false,
             "args": [
                 "--config",

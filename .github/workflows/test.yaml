@@ -23,12 +23,6 @@ jobs:
       pull-requests: read
     with:
       pre-commit: true
-      runtime-paths: |
-        tap_checkly/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_CHECKLY_ACCOUNT_ID=${{ secrets.TAP_CHECKLY_ACCOUNT_ID }}

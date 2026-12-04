@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - tap_checkly/**
+      - src/tap_checkly/**
       - tests/smoke/**
       - meltano.yml
       - plugins/**
@@ -14,7 +14,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - tap_checkly/**
+      - src/tap_checkly/**
       - tests/smoke/**
       - meltano.yml
       - plugins/**

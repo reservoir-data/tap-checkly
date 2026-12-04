@@ -888,7 +888,8 @@
         "integer",
         "null"
       ],
-      "minimum": 1
+      "minimum": 1,
+      "description": "Spreads the runs of checks that share a frequency. For a frequency of 1 minute or more the API assigns it and does not store a value sent (one sent with frequency must still be in range for it). For a frequency of 0 it is the seconds between runs: 10, 20 or 30. Heartbeats do not use it."
     },
     "degradedResponseTime": {
       "type": [

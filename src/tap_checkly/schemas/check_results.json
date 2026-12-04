@@ -931,6 +931,47 @@
       },
       "description": "Failure-debug diagnostics for a traceroute check."
     },
+    "urlCheckResult": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "statusCode": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "The HTTP status code of the response. 0 when no response arrived, for example after a timeout."
+        },
+        "statusText": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The HTTP status text of the response."
+        },
+        "timingPhases": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {},
+          "additionalProperties": {
+            "nullable": true
+          },
+          "description": "Timing phases of the request."
+        },
+        "requestError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Describes if an error occurred on the request."
+        }
+      },
+      "description": "The HTTP status and timing of a URL monitor run."
+    },
     "grpcCheckResult": {
       "type": [
         "object",

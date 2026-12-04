@@ -20,7 +20,7 @@ from tap_checkly.tap import TapCheckly
 if TYPE_CHECKING:
     from tap_checkly.client import ChecklyStream
 
-SCHEMAS_DIR = "tap_checkly/schemas"
+SCHEMAS_DIR = "src/tap_checkly/schemas"
 OPENAPI_URL = "https://www.checklyhq.com/docs/api-reference/openapi.json"
 
 

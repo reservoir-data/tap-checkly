@@ -78,7 +78,7 @@ prerelease = "allow"
 required-version = ">=0.17"
 line-length = 120
 src = [
-  "tap_checkly",
+  "src",
   "tests",
 ]
 [tool.ruff.lint]
@@ -118,7 +118,7 @@ max_supported_python = "3.16"
 table_format = "long"
 
 [tool.typos.files]
-extend-exclude = [ "tap_checkly/schemas/*.json" ]
+extend-exclude = [ "src/tap_checkly/schemas/*.json" ]
 
 [tool.mypy]
 follow_untyped_imports = true
@@ -158,13 +158,13 @@ env_list = [
 ]
 [tool.tox.env.dependencies]
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "." ] ]
+commands = [ [ "deptry", "src", "scripts" ] ]
 [tool.tox.env.sync]
 commands = [ [ "tap-checkly", { replace = "posargs", default = [ "--config=ENV" ], extend = true } ] ]
 [tool.tox.env.typing]
 dependency_groups = [ "testing", "typing" ]
 commands = [
-  [ "mypy", "tap_checkly", "tests", "scripts" ],
+  [ "mypy", "src", "tests", "scripts" ],
   [ "ty", "check" ],
 ]
 [tool.tox.env_run_base]

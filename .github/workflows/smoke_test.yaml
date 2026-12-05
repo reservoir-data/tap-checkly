@@ -38,7 +38,7 @@ permissions:
 env:
   FORCE_COLOR: "1"
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.13.9
+  UV_VERSION: 0.13.10
   # renovate: datasource=pypi depName=meltano
   MELTANO_VERSION: 4.4.1
   # Keep in sync with the duckdb pin in the target-duckdb pip_url in meltano.yml

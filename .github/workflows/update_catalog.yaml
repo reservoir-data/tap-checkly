@@ -27,13 +27,6 @@ jobs:
     name: Update Catalog
     runs-on: ubuntu-26.04
     steps:
-    - uses: actions/create-github-app-token@v3.4.0
-      id: generate-token
-      with:
-        permission-contents: write
-        permission-pull-requests: write
-        client-id: ${{ vars.RESERVOIR_GITHUB_APP_ID }}
-        private-key: ${{ secrets.RESERVOIR_GITHUB_APP_PKEY }}
     - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
@@ -72,6 +65,14 @@ jobs:
             echo 'EOF'
         } >> "$GITHUB_OUTPUT"
 
+    - uses: actions/create-github-app-token@v3.4.0
+      if: steps.check_schema_changes.outcome == 'failure'
+      id: generate-token
+      with:
+        permission-contents: write
+        permission-pull-requests: write
+        client-id: ${{ vars.RESERVOIR_GITHUB_APP_ID }}
+        private-key: ${{ secrets.RESERVOIR_GITHUB_APP_PKEY }}
     - uses: peter-evans/create-pull-request@v8.1.3
       # zizmor: ignore[superfluous-actions]
       if: steps.check_schema_changes.outcome == 'failure'

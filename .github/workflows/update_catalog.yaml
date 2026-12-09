@@ -33,7 +33,7 @@ jobs:
     - uses: astral-sh/setup-uv@v10.4.0
       with:
         version: ${{ env.UV_VERSION }}
-    - run: uv run scripts/update_catalog.py
+    - run: uv run scripts/update_openapi.py
     - id: check_schema_changes
       continue-on-error: true
       run: git diff --quiet src/tap_checkly/schemas

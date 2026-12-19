@@ -60,8 +60,8 @@ testing = [
   "singer-sdk[testing]",
 ]
 typing = [
-  "mypy>=2.1",
-  "ty>=0.0.50",
+  "mypy>=2.5",
+  "ty>=1.5",
   { include-group = "scripts" },
   { include-group = "testing" },
 ]
@@ -75,7 +75,7 @@ required-version = ">=0.13"
 prerelease = "allow"
 
 [tool.ruff]
-required-version = ">=0.17"
+required-version = ">=0.17.8"
 line-length = 120
 src = [
   "src",

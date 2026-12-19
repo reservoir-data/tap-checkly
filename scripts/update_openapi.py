@@ -51,8 +51,8 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 "created_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
         if name == "status_pages":
             path = [
@@ -60,16 +60,16 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 "created_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             path = [
                 "properties",
                 "updated_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             path = [
                 "properties",
@@ -79,8 +79,8 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 "created_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             path = [
                 "properties",
@@ -90,8 +90,8 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 "updated_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             path = [
                 "properties",
@@ -104,8 +104,8 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 "created_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             path = [
                 "properties",
@@ -118,8 +118,8 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 "updated_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
         if name == "status_page_incidents":
             paths = [
@@ -130,32 +130,34 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
                 ["properties", "incidentUpdates", "items", "properties", "created_at", "format"],
             ]
             for path in paths:
-                if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                    resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+                if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                    resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
         if name == "status_page_services":
             path = [
                 "properties",
                 "created_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             path = [
                 "properties",
                 "updated_at",
                 "format",
             ]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
         if name == "heartbeat_events":
             path = ["properties", "timestamp", "format"]
-            if get_in(path, resolved_schema) == "date":  # type: ignore[no-untyped-call]
-                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # type: ignore[no-untyped-call]
+            if get_in(path, resolved_schema) == "date":  # mypy: ignore[no-untyped-call]
+                resolved_schema = assoc_in(resolved_schema, path, "date-time")  # mypy: ignore[no-untyped-call]
 
             # Not part of the API response, injected from the parent check
-            resolved_schema = assoc_in(resolved_schema, ["properties", "checkId"], {"type": "string"})  # type: ignore[no-untyped-call]
+            resolved_schema = assoc_in(
+                resolved_schema, ["properties", "checkId"], {"type": "string"}
+            )  # mypy: ignore[no-untyped-call]
 
         resolved_schema = normalizer.preprocess_schema(resolved_schema, key_properties=stream.primary_keys)
 

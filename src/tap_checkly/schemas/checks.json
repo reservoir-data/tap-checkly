@@ -1755,6 +1755,66 @@
                     "string",
                     "null"
                   ]
+                },
+                "messages": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "array",
+                        "items": {}
+                      },
+                      {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 100
+                },
+                "streamTermination": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "durationSeconds": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 180
+                    },
+                    "maxMessages": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1,
+                      "maximum": 10000
+                    }
+                  }
                 }
               }
             },
@@ -2060,7 +2120,8 @@
                   "type": [
                     "string",
                     "null"
-                  ]
+                  ],
+                  "description": "Which client certificate the monitor presents: `none` sends no certificate, `auto` sends the certificate in `sslClientCertificateId` if set, otherwise the account's certificate whose host matches the monitor's hostname, `explicit` sends the certificate in `sslClientCertificateId`. Omitted behaves as `auto`."
                 }
               },
               "required": [
@@ -2174,6 +2235,23 @@
             "guid": true
           },
           "description": "UUID token used to build a unique ping URL."
+        },
+        "expression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "description": "A cron expression of five fields: minute, hour, day of month, month and day of week, read in `timezone`. Each time it matches, the job is expected to start, and it has `grace` to ping: a ping before that time is EARLY, one within the grace RECEIVED and one after it LATE. With `expression`, `grace` must be greater than 0, and the day of month or the day of week must be `*`. Send either `expression` or `period` and `periodUnit`.",
+          "example": "0 15 * * 1-5"
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The IANA time zone that `expression` is read in. Taken only with `expression`. Omitted or null, it is UTC.",
+          "example": "Europe/Berlin"
         },
         "pingUrl": {
           "type": [

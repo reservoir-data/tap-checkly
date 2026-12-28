@@ -8,20 +8,47 @@ Copyright (c) 2026 Edgar-Ramírez Mondragón
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, cast, override
 
 import requests
-from singer_sdk.schema.source import OpenAPISchemaNormalizer
+from singer_sdk.schema.source import OpenAPISchemaNormalizer, Schema
 from singer_sdk.singerlib import resolve_schema_references
 from toolz import assoc_in, get_in
 
 from tap_checkly.tap import TapCheckly
 
 if TYPE_CHECKING:
+    from singer_sdk.singerlib.types import KeyProperties
+
     from tap_checkly.client import ChecklyStream
 
 SCHEMAS_DIR = "src/tap_checkly/schemas"
 OPENAPI_URL = "https://www.checklyhq.com/docs/api-reference/openapi.json"
+
+
+class _Normalizer(OpenAPISchemaNormalizer):
+    @override
+    def preprocess_schema(
+        self,
+        schema: Schema,
+        *,
+        key_properties: KeyProperties = (),
+    ) -> Schema:
+        schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+        return self.normalize_schema(schema, key_properties=key_properties)
+
+    @override
+    def normalize_schema(
+        self,
+        schema: Schema,
+        *,
+        key_properties: KeyProperties = (),
+    ) -> Schema:
+        result = super().normalize_schema(schema, key_properties=key_properties)
+        if result.pop("exclusiveMinimum", False) and (minimum := result.get("minimum")) is not None:
+            del result["minimum"]
+            result["exclusiveMinimum"] = minimum
+        return result
 
 
 def main() -> None:  # noqa: C901, PLR0912, PLR0915
@@ -31,7 +58,7 @@ def main() -> None:  # noqa: C901, PLR0912, PLR0915
     spec = response.json()
 
     tap = TapCheckly(config={"include_paid_streams": True}, validate_config=False)
-    normalizer = OpenAPISchemaNormalizer()
+    normalizer = _Normalizer()
 
     for name, stream in tap.streams.items():
         stream = cast("ChecklyStream", stream)

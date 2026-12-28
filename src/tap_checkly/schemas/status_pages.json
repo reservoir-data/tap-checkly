@@ -557,7 +557,7 @@
                     "null"
                   ],
                   "format": "date-time",
-                  "default": "2026-12-01T18:07:23.057Z"
+                  "default": "2026-12-24T22:59:03.573Z"
                 },
                 "notifySubscribers": {
                   "type": [
@@ -876,5 +876,6 @@
     "id",
     "accountId",
     "created_at"
-  ]
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
 }

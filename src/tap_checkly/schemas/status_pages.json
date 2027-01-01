@@ -556,8 +556,7 @@
                     "string",
                     "null"
                   ],
-                  "format": "date-time",
-                  "default": "2026-12-24T22:59:03.573Z"
+                  "format": "date-time"
                 },
                 "notifySubscribers": {
                   "type": [
